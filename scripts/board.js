@@ -191,17 +191,20 @@
   document.body.prepend(canvas);
   const ctx = canvas.getContext("2d");
   const light = { x: innerWidth * 0.7, y: innerHeight * 0.45, tx: innerWidth * 0.7, ty: innerHeight * 0.45 };
-  let pulses = [], wait = 0, last = 0;
+  let pulses = [], wait = 0, last = 0, vw = 0, vh = 0;
 
   function size() {
+    // Use the displayed size, not innerWidth: that includes the scrollbar, which
+    // would squash this layer and pull the glow away from the traces.
     const d = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = innerWidth * d; canvas.height = innerHeight * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
+    vw = canvas.clientWidth; vh = canvas.clientHeight;
+    canvas.width = Math.round(vw * d); canvas.height = Math.round(vh * d);
+    ctx.setTransform(canvas.width / vw, 0, 0, canvas.height / vh, 0, 0);
   }
 
   function draw() {
-    const top = scrollY, bottom = top + innerHeight, R = Math.max(280, Math.min(innerWidth, 1500) * 0.27);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const top = scrollY, bottom = top + vh, R = Math.max(280, Math.min(vw, 1500) * 0.27);
+    ctx.clearRect(0, 0, vw, vh);
     ctx.save();
     ctx.translate(0, -top);
     ctx.lineCap = ctx.lineJoin = "round";
@@ -264,6 +267,7 @@
     lastW = w; lastH = h; route();
   };
   size();
+  new ResizeObserver(() => { size(); draw(); }).observe(canvas);
   addEventListener("resize", () => { size(); draw(); });
   document.fonts.ready.then(() => {
     relayout();
