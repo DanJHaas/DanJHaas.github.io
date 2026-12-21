@@ -16,7 +16,7 @@
 </head>
 <body class="">
   <header class="site-header">
-    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="60" height="60"></a>
+    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="48" height="48"></a>
     <nav class="site-nav">
       <ul>
         <li><a href="index.html#contact">Contact</a></li>
@@ -27,18 +27,44 @@
   </header>
 
   <main>
-    <section class="about">
+    <section class="intro">
       <div data-keepout>
         <h1 class="page-title">About Me</h1>
-        <p>Studying Computer Engineering, Currently enrolled at SUNY Westchester Community</p>
+        <p class="lede">Studying Computer Engineering, Currently enrolled at SUNY Westchester Community</p>
+        <p class="lede">Hobbyist Electrical Engineer, and 3D printing enthusiast</p>
         <!-- Add more personal details here -->
       </div>
-      <div class="via" data-part="round" data-inset="34"><img src="images/web/me.webp" alt="Avatar" width="1100" height="1170"></div>
+      <div class="via" data-part="round" data-inset="14"><img src="images/web/me.webp" alt="Avatar" width="1100" height="1170"></div>
+    </section>
+
+    <section class="block">
+      <h2 data-keepout>On the bench</h2>
+      <ul class="rows" data-keepout>
+        <li class="row"><strong>Oscilloscope</strong> <span>Siglent SDS1102CML+</span></li>
+        <li class="row"><strong>Multimeters</strong> <span>Rigol DM3058E, Fluke 45</span></li>
+        <li class="row"><strong>Power supply</strong> <span>Rigol DP832</span></li>
+        <li class="row"><strong>Microscope</strong> <span>Omano stereo microscope</span></li>
+        <li class="row"><strong>Hot air station</strong> <span>Yaogong 858D</span></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 data-keepout>In code</h2>
+      <div data-keepout>
+        <ul class="rows">
+        <li class="row"><strong>Python</strong> <span>Boids simulation, Minecraft map tools</span></li>
+        <li class="row"><strong>C++</strong> <span>Desktop GUI for a model and animation parser</span></li>
+        <li class="row"><strong>Java</strong> <span>Vet clinic database app</span></li>
+        <li class="row"><strong>SQL</strong> <span>SQLite database for the same app</span></li>
+        </ul>
+        <a class="link" href="projects.html">See the projects</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p><span data-keepout>2024 DanJHaas.</span></p>
+    <span data-keepout>2024 DanJHaas.</span>
+    <a class="link" data-keepout href="https://github.com/DanJHaas">GitHub</a>
   </footer>
 </body>
 </html>

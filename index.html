@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Me</title>
+  <title>Daniel J. Haas</title>
   <meta name="description" content="Daniel J. Haas. Computer Engineering Major, Hobbyist Electrical Engineer and 3D Printing">
   <meta name="theme-color" content="#001f3f">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
@@ -18,7 +18,7 @@
 </head>
 <body class="home">
   <header class="site-header">
-    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="60" height="60"></a>
+    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="48" height="48"></a>
     <nav class="site-nav">
       <ul>
         <li><a href="index.html#contact">Contact</a></li>
@@ -37,14 +37,39 @@
       </div>
     </section>
 
-    <section id="contact" class="contact">
+    <section class="block">
+      <h2 data-keepout>About Me</h2>
+      <div data-keepout>
+        <p class="lede">Studying Computer Engineering, Currently enrolled at SUNY Westchester Community</p>
+        <a class="link" href="about.html">More about me</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 data-keepout>Projects</h2>
+      <div data-keepout>
+        <ul class="rows">
+          <li><a href="projects.html#slimevr"><strong>SlimeVR VR Tracker Board</strong> <span>Hardware</span></a></li>
+          <li><a href="projects.html#bq25185"><strong>BQ25185 Eval Board</strong> <span>Hardware</span></a></li>
+          <li><a href="projects.html#opamp"><strong>Operational Amplifier Breakout Board</strong> <span>Hardware</span></a></li>
+          <li><a href="projects.html#vetdatabase"><strong>VetDatabase</strong> <span>Java</span></a></li>
+          <li><a href="projects.html#jscripts"><strong>JScripts</strong> <span>Python</span></a></li>
+          <li><a href="projects.html#mcmv-gui"><strong>MCMV GUI</strong> <span>C++</span></a></li>
+          <li><a href="projects.html#pythonboids"><strong>PythonBoids</strong> <span>Python</span></a></li>
+        </ul>
+        <a class="link" href="projects.html">See all projects</a>
+      </div>
+    </section>
+
+    <section id="contact" class="block contact">
       <h2 data-keepout>Contact Me</h2>
-      <a class="email" data-part data-inset="-12" href="mailto:DanHaas@protonmail.com">DanHaas@protonmail.com</a>
+      <div><a class="email" data-part data-inset="-14" href="mailto:DanHaas@protonmail.com">DanHaas@protonmail.com</a></div>
     </section>
   </main>
 
   <footer>
-    <p><span data-keepout>2024 DanJHaas.</span></p>
+    <span data-keepout>2024 DanJHaas.</span>
+    <a class="link" data-keepout href="https://github.com/DanJHaas">GitHub</a>
   </footer>
 </body>
 </html>

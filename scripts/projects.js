@@ -59,7 +59,7 @@ document.querySelectorAll(".pcb").forEach(async pcb => {
     over = true;
     const b = area.getBoundingClientRect(), s = pcb.getBoundingClientRect();
     to.x = (e.clientX - s.left) / s.width; to.y = (e.clientY - s.top) / s.height;
-    to.ry = ((e.clientX - b.left) / b.width - .5) * 30; to.rx = -((e.clientY - b.top) / b.height - .5) * 22;
+    to.ry = ((e.clientX - b.left) / b.width - .5) * 22; to.rx = -((e.clientY - b.top) / b.height - .5) * 16;
     go();
   }, { passive: true });
   area.addEventListener("pointerleave", () => { over = false; sweep(); });

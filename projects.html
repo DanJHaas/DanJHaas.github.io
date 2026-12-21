@@ -12,13 +12,14 @@
   <script defer src="scripts/board.js"></script>
   <script defer src="scripts/gl.js"></script>
   <script defer src="scripts/projects.js"></script>
+  <script defer src="scripts/boids.js"></script>
   <script type="speculationrules">
     { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
   </script>
 </head>
 <body class="">
   <header class="site-header">
-    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="60" height="60"></a>
+    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="48" height="48"></a>
     <nav class="site-nav">
       <ul>
         <li><a href="index.html#contact">Contact</a></li>
@@ -29,42 +30,82 @@
   </header>
 
   <main>
-    <!-- To add a project, copy one <article> block and change the text and image.
+    <div class="projects-head"><h1 class="page-title" data-keepout>Projects</h1></div>
+
+    <!-- To add a board, copy one <article> block and change the text and image.
          A PNG or WebP with a transparent background looks best, but any image works. -->
-    <article class="project">
-      <div data-keepout>
-        <h1 class="page-title">Projects</h1>
-        <h2>SlimeVR VR Tracker Board</h2>
-        <p>A board designed to relay your body movements to others in VR</p>
-      </div>
-      <div class="stage" data-part data-inset="50">
-        <div class="pcb"><img src="images/web/slimevr.webp" alt="SlimeVR VR Tracker Board" width="926" height="1700"></div>
-      </div>
-    </article>
+    <section class="hardware">
+      <h2 class="section-title" data-keepout>Hardware</h2>
+      <div class="boards">
+        <article class="project" id="slimevr">
+          <div class="stage" data-part data-inset="30">
+            <div class="pcb"><img src="images/web/slimevr.webp" alt="SlimeVR VR Tracker Board" width="926" height="1700"></div>
+          </div>
+          <div data-keepout>
+            <h3>SlimeVR VR Tracker Board</h3>
+            <p>A board designed to relay your body movements to others in VR</p>
+          </div>
+        </article>
 
-    <article class="project">
-      <div data-keepout>
-        <h2>BQ25185 Eval Board</h2>
-        <p>Evaluation board made for the BQ25185 lithium battery charger</p>
-      </div>
-      <div class="stage" data-part data-inset="50">
-        <div class="pcb"><img src="images/web/bq25185.webp" alt="BQ25185 Eval Board" width="1700" height="1159"></div>
-      </div>
-    </article>
+        <article class="project" id="bq25185">
+          <div class="stage" data-part data-inset="30">
+            <div class="pcb"><img src="images/web/bq25185.webp" alt="BQ25185 Eval Board" width="1700" height="1159"></div>
+          </div>
+          <div data-keepout>
+            <h3>BQ25185 Eval Board</h3>
+            <p>Evaluation board made for the BQ25185 lithium battery charger</p>
+          </div>
+        </article>
 
-    <article class="project">
-      <div data-keepout>
-        <h2>Operational Amplifier Breakout Board</h2>
-        <p>Board designed to breakout pins for up to 16 opamps</p>
+        <article class="project" id="opamp">
+          <div class="stage" data-part data-inset="30">
+            <div class="pcb"><img src="images/web/opamp.webp" alt="Operational Amplifier Breakout Board" width="1596" height="1700"></div>
+          </div>
+          <div data-keepout>
+            <h3>Operational Amplifier Breakout Board</h3>
+            <p>Board designed to breakout pins for up to 16 opamps</p>
+          </div>
+        </article>
       </div>
-      <div class="stage" data-part data-inset="50">
-        <div class="pcb"><img src="images/web/opamp.webp" alt="Operational Amplifier Breakout Board" width="1596" height="1700"></div>
+    </section>
+
+    <!-- To add a repo, copy one <li class="repo"> block. -->
+    <section class="software">
+      <h2 class="section-title" data-keepout>Software</h2>
+      <div class="software-grid" data-keepout>
+        <ul class="rows">
+          <li class="repo" id="vetdatabase">
+            <div class="repo-head"><h3><a href="https://github.com/DanJHaas/VetDatabase">VetDatabase</a></h3> <span>2026</span></div>
+            <p>Final Database project for java class. A patient portal for a vet clinic, with one interface for clients and one for employees to manage pets, appointments and invoices. Built by a team of two.</p>
+            <p class="tech">Java, JavaFX, SQLite</p>
+          </li>
+          <li class="repo" id="jscripts">
+            <div class="repo-head"><h3><a href="https://github.com/DanJHaas/JScripts">JScripts</a></h3> <span>2025</span></div>
+            <p>Tools for building a Minecraft map. They turn scripts into voiced cutscenes, cut audio into looping music, and add a set of magic wands.</p>
+            <p class="tech">Python, CBScript</p>
+          </li>
+          <li class="repo" id="mcmv-gui">
+            <div class="repo-head"><h3><a href="https://github.com/DanJHaas/mcmv_gui/tree/MCMV_gui">MCMV GUI</a></h3> <span>2023</span></div>
+            <p>A gui built on top of the existing mcmv_core model parser. It matches the bones in a Blockbench model to an animation file, so exporting an animation doesn’t need the command line.</p>
+            <p class="tech">C++, Dear ImGui, GLFW</p>
+          </li>
+          <li class="repo" id="pythonboids">
+            <div class="repo-head"><h3><a href="https://github.com/DanJHaas/PythonBoids">PythonBoids</a></h3> <span>2021</span></div>
+            <p>Implementation of Boids Algorithm in Python. Each boid steers with its neighbors, and a flock appears. Idea from Sebastian Lague.</p>
+            <p class="tech">Python, pyglet</p>
+          </li>
+        </ul>
+        <figure class="boids">
+          <canvas width="680" height="680" role="img" aria-label="A flock of small triangles moving together"></canvas>
+          <figcaption>PythonBoids, ported to run here</figcaption>
+        </figure>
       </div>
-    </article>
+    </section>
   </main>
 
   <footer>
-    <p><span data-keepout>2024 DanJHaas.</span></p>
+    <span data-keepout>2024 DanJHaas.</span>
+    <a class="link" data-keepout href="https://github.com/DanJHaas">GitHub</a>
   </footer>
 </body>
 </html>

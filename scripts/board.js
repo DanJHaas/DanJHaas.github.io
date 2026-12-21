@@ -7,7 +7,7 @@
   const DIRS = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
   const header = document.querySelector(".site-header");
   if (document.body.classList.contains("home")) {
-    const mark = () => header.classList.toggle("is-scrolled", scrollY > innerHeight * 0.55);
+    const mark = () => header.classList.toggle("is-scrolled", scrollY > innerHeight * 0.5);
     addEventListener("scroll", mark, { passive: true });
     mark();
   }
@@ -53,7 +53,7 @@
       const b = box(el), round = el.dataset.part === "round", inset = +(el.dataset.inset || 0);
       const p = { l: b.l + inset, t: b.t + inset, r: b.r - inset, b: b.b - inset, round };
       block(p.l, p.t, p.r, p.b, round);
-      const s = box(el.closest("section, article"));
+      const s = box(el.closest("section"));
       return { ...p, area: s, open: !round };
     });
 
@@ -142,15 +142,15 @@
       ports.sort((a, b) => a[2] - b[2]);
       const A = { l: 0, r: cols - 1, t: Math.ceil(p.area.t / P) + 1, b: Math.min(rows - 2, Math.floor(p.area.b / P) - 1) };
       for (let i = 0; i < ports.length;) {
-        const size = 3 + Math.floor(rand() * 6), bus = ports.slice(i, i + size);
+        const size = 2 + Math.floor(rand() * 4), bus = ports.slice(i, i + size);
         i += size + 1;
-        if (rand() < 0.22) continue;
+        if (rand() < 0.4) continue;
         const mid = bus[bus.length >> 1], a = mid[2] + (rand() - 0.5) * 0.5;
         const dx = Math.cos(a), dy = Math.sin(a);
         const kx = dx > 0 ? (A.r - mid[0]) / dx : (A.l - mid[0]) / dx, ky = dy > 0 ? (A.b - mid[1]) / dy : (A.t - mid[1]) / dy;
         const side = kx < ky, k = Math.min(kx, ky) * (side || rand() < 0.5 ? 1 : 0.7);
         const gc = Math.round(mid[0] + dx * k), gr = Math.round(mid[1] + dy * k);
-        const width = rand() < 0.16 ? 6 : 2.5;
+        const width = 2;
         bus.forEach((s, j) => {
           const o = j - (bus.length >> 1), stagger = side ? 0 : Math.round(rand() * 2);
           const c = side ? (dx > 0 ? A.r : A.l) : gc + (dy > 0 ? -o : o);
@@ -163,14 +163,14 @@
     }
 
     // Short local connections in the leftover space.
-    const topRow = Math.ceil((document.querySelector(".hero") ? innerHeight : 0) / P) + 2;
-    for (let i = 0, n = (cols * (rows - topRow)) / 130; i < n; i++) {
+    const topRow = Math.ceil((document.querySelector(".hero")?.offsetHeight || 0) / P) + 2;
+    for (let i = 0, n = (cols * (rows - topRow)) / 240; i < n; i++) {
       const c = 1 + Math.floor(rand() * (cols - 2)), r = topRow + Math.floor(rand() * (rows - topRow - 2));
       const x = c + Math.round((rand() - 0.5) * 24), y = r + Math.round((rand() - 0.5) * 14);
       if (x < 1 || y < topRow || x >= cols - 1 || y >= rows - 1 || Math.hypot(x - c, y - r) < 5) continue;
       if (used[at(c, r)] || used[at(x, y)]) continue;
       const cells = find(c, r, x, y, id, 40);
-      if (cells) { add(cells, 2.5, true); id++; }
+      if (cells) { add(cells, 2, true); id++; }
     }
 
     const next = document.createElementNS(NS, "svg");
@@ -178,7 +178,7 @@
     next.setAttribute("aria-hidden", "true");
     next.setAttribute("width", W); next.setAttribute("height", H);
     next.innerHTML = nets.map(n => `<path d="${n.d}" stroke-width="${n.width}"/>`).join("") +
-      vias.map(v => `<circle cx="${v[0]}" cy="${v[1]}" r="5"/>`).join("");
+      vias.map(v => `<circle cx="${v[0]}" cy="${v[1]}" r="4"/>`).join("");
     svg ? svg.replaceWith(next) : document.body.prepend(next);
     svg = next;
     draw();
@@ -203,7 +203,7 @@
   }
 
   function draw() {
-    const top = scrollY, bottom = top + vh, R = Math.max(280, Math.min(vw, 1500) * 0.27);
+    const top = scrollY, bottom = top + vh, R = Math.max(240, Math.min(vw, 1500) * 0.2);
     ctx.clearRect(0, 0, vw, vh);
     ctx.save();
     ctx.translate(0, -top);
@@ -214,21 +214,21 @@
       f.addColorStop(0, `rgba(${rgb},${a})`); f.addColorStop(0.5, `rgba(${rgb},${a * 0.45})`); f.addColorStop(1, `rgba(${rgb},0)`);
       return f;
     };
-    ctx.fillStyle = glow("1,80,160", 0.38);
+    ctx.fillStyle = glow("1,80,160", 0.2);
     ctx.fillRect(lx - R, ly - R, R * 2, R * 2);
-    ctx.strokeStyle = glow("102,178,255", 0.85);
+    ctx.strokeStyle = glow("102,178,255", 0.5);
     for (const n of nets) if (n.bottom > ly - R && n.top < ly + R) { ctx.lineWidth = n.width; ctx.stroke(n.path); }
-    ctx.strokeStyle = glow("240,196,90", 1);
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = glow("240,196,90", 0.75);
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    for (const [x, y] of vias) if (Math.abs(x - lx) < R && Math.abs(y - ly) < R) { ctx.moveTo(x + 5, y); ctx.arc(x, y, 5, 0, 7); }
+    for (const [x, y] of vias) if (Math.abs(x - lx) < R && Math.abs(y - ly) < R) { ctx.moveTo(x + 4, y); ctx.arc(x, y, 4, 0, 7); }
     ctx.stroke();
     for (const p of pulses) {
       if (p.net.bottom < top || p.net.top > bottom) continue;
       ctx.setLineDash([p.size, p.net.len + p.size * 2]);
       ctx.lineDashOffset = p.size - p.at;
-      ctx.lineWidth = p.net.width + 6; ctx.strokeStyle = "rgba(102,178,255,.22)"; ctx.stroke(p.net.path);
-      ctx.lineWidth = p.net.width; ctx.strokeStyle = "#e4f6ff"; ctx.stroke(p.net.path);
+      ctx.lineWidth = p.net.width + 4; ctx.strokeStyle = "rgba(102,178,255,.22)"; ctx.stroke(p.net.path);
+      ctx.lineWidth = p.net.width; ctx.strokeStyle = "rgba(204,238,255,.8)"; ctx.stroke(p.net.path);
     }
     ctx.restore();
   }
@@ -238,10 +238,10 @@
     light.x += (light.tx - light.x) * Math.min(1, dt * 9);
     light.y += (light.ty - light.y) * Math.min(1, dt * 9);
     wait -= dt;
-    if (wait <= 0 && pulses.length < 5) {
+    if (wait <= 0 && pulses.length < 2) {
       const seen = nets.filter(n => n.len > 220 && n.bottom > scrollY && n.top < scrollY + innerHeight);
-      if (seen.length) pulses.push({ net: seen[Math.floor(Math.random() * seen.length)], at: 0, size: 46, speed: 420 });
-      wait = 0.7;
+      if (seen.length) pulses.push({ net: seen[Math.floor(Math.random() * seen.length)], at: 0, size: 30, speed: 260 });
+      wait = 2;
     }
     for (const p of pulses) p.at += p.speed * dt;
     pulses = pulses.filter(p => p.at < p.net.len + p.size);
@@ -256,8 +256,8 @@
     if (still || e.target.closest(".hero")) return;
     const y = e.clientY + scrollY;
     nets.map(net => ({ net, d: Math.min(...net.pts.map(p => Math.hypot(p[0] - e.clientX, p[1] - y))) }))
-      .filter(n => n.d < 420).sort((a, b) => a.d - b.d).slice(0, 22)
-      .forEach(({ net }) => pulses.push({ net, at: 0, size: 70, speed: 900 }));
+      .filter(n => n.d < 420).sort((a, b) => a.d - b.d).slice(0, 10)
+      .forEach(({ net }) => pulses.push({ net, at: 0, size: 40, speed: 600 }));
   });
 
   let timer, lastW = 0, lastH = 0;
