@@ -4,87 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects</title>
+  <meta name="description" content="Daniel J. Haas. Computer Engineering Major, Hobbyist Electrical Engineer and 3D Printing">
+  <meta name="theme-color" content="#001f3f">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="styles/styles.css">
-  <link rel="stylesheet" href="styles/projBox.css">
-  <script defer src="scripts/dropBox.js"></script>
+  <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="scripts/board.js"></script>
+  <script defer src="scripts/gl.js"></script>
+  <script defer src="scripts/projects.js"></script>
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+  </script>
 </head>
-<body>
-<header class="navbar">
-  <div class="container">
-    <nav class="nav-container">
-      <a href="index.html" class="nav-logo-link">
-        <img src="images/logo.png" alt="Logo" class="nav-logo">
-      </a>
-      <ul class="nav-links">
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="about.html">About Me</a></li>
-          <li><a href="projects.html">Projects</a></li>
+<body class="">
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="60" height="60"></a>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
       </ul>
     </nav>
-  </div>
-</header>
+  </header>
 
-  <section class="content">
-    <div class="container">
-      <h2 class="page-heading">Projects</h2>
-      <div id="project-list">
-
-
-
-		<!-- <div class="project-box">
-			<div class="project-header">
-				<img src="images/vrtrackers/battTestBoard.png" alt="Project 1 Image" class="project-thumbnail">
-				<span class="project-title">Project 1: Example Project</span>
-			</div>
-			<div class="project-details">
-				<p>Description of the project goes here. This is an example project.</p>
-				<a href="https://github.com/example/example-project" target="_blank">View on GitHub</a>
-			</div>
-		</div> -->
-
-
-
-        <!-- Example project -->
-        <div class="project-box">
-			<div class="project-header">
-				<img src="images/projects/VRTrackers(Prototype2).jpg" alt="Project 1 Image" class="project-thumbnail">
-				<span class="project-title">SlimeVR VR Tracker Board</span>
-			</div>
-			<div class="project-details">
-				<p>A board designed to relay your body movements to others in VR</p>
-			</div>
-		</div>
-
-			<!-- Example Project 2 -->
-		<div class="project-box">
-			<div class="project-header">
-				<img src="images/projects/battTestBoard.png" alt="Project 2 Image" class="project-thumbnail">
-				<span class="project-title">BQ25185 Eval Board</span>
-			</div>
-			<div class="project-details">
-				<p>Evaluation board made for the BQ25185 lithium battery charger</p>
-			</div>
-		</div>
-
-		<div class="project-box">
-			<div class="project-header">
-				<img src="images/projects/QOPA.jpg" alt="Project 2 Image" class="project-thumbnail">
-				<span class="project-title">Operational Amplifier Breakout Board</span>
-			</div>
-			<div class="project-details">
-				<p>Board designed to breakout pins for up to 16 opamps</p>
-			</div>
-		</div>
-
+  <main>
+    <!-- To add a project, copy one <article> block and change the text and image.
+         A PNG or WebP with a transparent background looks best, but any image works. -->
+    <article class="project">
+      <div data-keepout>
+        <h1 class="page-title">Projects</h1>
+        <h2>SlimeVR VR Tracker Board</h2>
+        <p>A board designed to relay your body movements to others in VR</p>
       </div>
-    </div>
-  </section>
+      <div class="stage" data-part data-inset="50">
+        <div class="pcb"><img src="images/web/slimevr.webp" alt="SlimeVR VR Tracker Board" width="926" height="1700"></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div data-keepout>
+        <h2>BQ25185 Eval Board</h2>
+        <p>Evaluation board made for the BQ25185 lithium battery charger</p>
+      </div>
+      <div class="stage" data-part data-inset="50">
+        <div class="pcb"><img src="images/web/bq25185.webp" alt="BQ25185 Eval Board" width="1700" height="1159"></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div data-keepout>
+        <h2>Operational Amplifier Breakout Board</h2>
+        <p>Board designed to breakout pins for up to 16 opamps</p>
+      </div>
+      <div class="stage" data-part data-inset="50">
+        <div class="pcb"><img src="images/web/opamp.webp" alt="Operational Amplifier Breakout Board" width="1596" height="1700"></div>
+      </div>
+    </article>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>2024 DanJHaas.</p>
-    </div>
+    <p><span data-keepout>2024 DanJHaas.</span></p>
   </footer>
 </body>
 </html>

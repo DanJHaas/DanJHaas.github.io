@@ -4,38 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Me</title>
+  <meta name="description" content="Daniel J. Haas. Computer Engineering Major, Hobbyist Electrical Engineer and 3D Printing">
+  <meta name="theme-color" content="#001f3f">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="scripts/board.js"></script>
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+  </script>
 </head>
-<body>
-<header class="navbar">
-  <div class="container">
-    <nav class="nav-container">
-      <a href="index.html" class="nav-logo-link">
-        <img src="images/logo.png" alt="Logo" class="nav-logo">
-      </a>
-      <ul class="nav-links">
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="about.html">About Me</a></li>
-          <li><a href="projects.html">Projects</a></li>
+<body class="">
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="images/web/logo.webp" alt="Logo" width="60" height="60"></a>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="about.html" aria-current="page">About Me</a></li>
+        <li><a href="projects.html">Projects</a></li>
       </ul>
     </nav>
-  </div>
-</header>
+  </header>
 
-  <section class="content">
-    <div class="container">
-      <h2 class="page-heading">About Me</h2>
-	  <img src="images/me.png" alt="Avatar", class="aboutme-image">
-	  <p class="aboutme-para"> Studying Computer Engineering, Currently enrolled at SUNY Westchester Community</p>
-      <!-- Add more personal details here -->
-    </div>
-  </section>
+  <main>
+    <section class="about">
+      <div data-keepout>
+        <h1 class="page-title">About Me</h1>
+        <p>Studying Computer Engineering, Currently enrolled at SUNY Westchester Community</p>
+        <!-- Add more personal details here -->
+      </div>
+      <div class="via" data-part="round" data-inset="34"><img src="images/web/me.webp" alt="Avatar" width="1100" height="1170"></div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>2024 DanJHaas.</p>
-    </div>
+    <p><span data-keepout>2024 DanJHaas.</span></p>
   </footer>
 </body>
 </html>
