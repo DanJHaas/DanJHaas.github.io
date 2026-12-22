@@ -41,10 +41,18 @@
         float lines = smoothstep(.46, .5, max(grid.x, grid.y));
         float axis = smoothstep(.008, .0, min(abs(s.x - .5), abs(s.y - .5)));
         vec3 lcd = vec3(.004, .03, .07) + vec3(.12, .3, .48) * (lines * .35 + axis * .5);
-        float x = (s.x - .5) * freq + time * .35, k = .002 * freq;
-        float y = .5 - sig(x) * .36;
-        float slope = (sig(x + k) - sig(x - k)) * .36 / .004;
-        float dist = abs(s.y - y) / sqrt(1. + slope * slope);
+        // distance to the nearest piece of the trace, built from short segments
+        float dist = 1.;
+        vec2 prev = vec2(0.);
+        for (int i = 0; i <= 32; i++) {
+          float sx = s.x + (float(i) - 16.) * .004;
+          vec2 cur = vec2(sx, .5 - sig((sx - .5) * freq + time * .35) * .36);
+          if (i > 0) {
+            vec2 pa = s - prev, ba = cur - prev;
+            dist = min(dist, length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.)));
+          }
+          prev = cur;
+        }
         lcd += vec3(1., .8, .25) * (smoothstep(.016, .006, dist) + .5 * exp(-dist * 26.));
         c = mix(c, mix(photo * .25, lcd, scope), inside);
       }
